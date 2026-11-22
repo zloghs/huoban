@@ -39,6 +39,13 @@ datas = [
     (str(GUI / "assets"), "gui/assets"),
 ]
 
+# 打包进电子书的资产（huoban/assets/）：epub.py 用 `__file__` 找同目录的
+# assets/，冻结后在 `_MEIPASS/huoban/assets` —— 正是这里的 target。缺了它，
+# exe 里打出来的书注码处是裂图（库层会报警告并退回注释排在正文里的老做法）。
+_PKG_ASSETS = PKG / "assets"
+if _PKG_ASSETS.is_dir():
+    datas.append((str(_PKG_ASSETS), "huoban/assets"))
+
 # 发行包必须带齐三份字库；缺一份就在 spec 阶段失败，不能悄悄退回系统字体。
 # 源码运行仍由 huoban/fonts.py 自行回退，不受这里影响。
 _FONTS = ROOT / "fonts"
